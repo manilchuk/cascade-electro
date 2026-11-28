@@ -1,5 +1,6 @@
 import Image from "next/image";
 import styles from "./Contacts.module.css";
+import RevealOnScroll from "@/components/RevealOnScroll/RevealOnScroll";
 
 // Іконки для контактів
 const MapPinIcon = () => (
@@ -74,234 +75,242 @@ export default function Contacts() {
 
         <div className={styles.grid}>
           {/* Ліва колонка: Інформація */}
-          <div className={styles.infoList}>
-            {/* Адреси */}
-            <div className={styles.infoItem}>
-              <div className={styles.iconWrapper}>
-                <MapPinIcon />
+          <RevealOnScroll>
+            <div className={styles.infoList}>
+              {/* Адреси */}
+              <div className={styles.infoItem}>
+                <div className={styles.iconWrapper}>
+                  <MapPinIcon />
+                </div>
+                <div className={styles.infoContent}>
+                  <h3>Адреса</h3>
+                  <div className={styles.addressBlock}>
+                    <p>вул. Шовковична, буд. 13/2, офіс 11, Київ</p>
+                    <p>
+                      вул. Машинобудівників, буд.23, прим.4, Вишневе (Київська
+                      область)
+                    </p>
+                  </div>
+                </div>
               </div>
-              <div className={styles.infoContent}>
-                <h3>Адреса</h3>
-                <div className={styles.addressBlock}>
-                  <p>вул. Шовковична, буд. 13/2, офіс 11, Київ</p>
-                  <p>
-                    вул. Машинобудівників, буд.23, прим.4, Вишневе (Київська
-                    область)
-                  </p>
+
+              {/* Менеджери */}
+              <div className={styles.infoItem}>
+                <div className={styles.iconWrapper}>
+                  <PhoneIcon />
+                </div>
+                <div className={styles.infoContent}>
+                  <h3>Менеджери</h3>
+                  <ul className={styles.managersList}>
+                    {/* Менеджер 1 */}
+                    <li className={styles.managerItem}>
+                      <div className={styles.managerPhone}>
+                        <a href="tel:+380501445993">+380 (50) 144 59 93</a>
+                        <a href="mailto:ukrenergo26@gmail.com">
+                          ukrenergo26@gmail.com
+                        </a>
+                        <span className={styles.managerName}>
+                          Олена Ятманова
+                        </span>
+                      </div>
+                      <div className={styles.messengerIcons}>
+                        <a
+                          href="viber://chat?number=%2B380501445993"
+                          className={styles.messengerLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Viber Олена"
+                        >
+                          <Image
+                            src="/Contacts/viber1.webp"
+                            alt="Viber"
+                            width={20}
+                            height={20}
+                            className={styles.messengerImage}
+                          />
+                        </a>
+                        <a
+                          href="https://wa.me/380501445993"
+                          className={styles.messengerLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="WhatsApp Олена"
+                        >
+                          <Image
+                            src="/Contacts/whatsapp.webp"
+                            alt="WhatsApp"
+                            width={20}
+                            height={20}
+                            className={styles.messengerImage}
+                          />
+                        </a>
+                        <a
+                          href="https://t.me/+380501445993"
+                          className={styles.messengerLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Telegram Олена"
+                        >
+                          <Image
+                            src="/Contacts/telegram.webp"
+                            alt="Telegram"
+                            width={20}
+                            height={20}
+                            className={styles.messengerImage}
+                          />
+                        </a>
+                      </div>
+                    </li>
+
+                    {/* Менеджер 2 */}
+                    <li className={styles.managerItem}>
+                      <div className={styles.managerPhone}>
+                        <a href="tel:+380952429114">+380 (95) 242 91 14</a>
+                        <a href="mailto:ukrenergo25@gmail.com">
+                          ukrenergo25@gmail.com
+                        </a>
+                        <span className={styles.managerName}>
+                          Дмитро Ковальчук
+                        </span>
+                      </div>
+                      <div className={styles.messengerIcons}>
+                        <a
+                          href="viber://chat?number=%2B380952429114"
+                          className={styles.messengerLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Viber Дмитро"
+                        >
+                          <Image
+                            src="/Contacts/viber1.webp"
+                            alt="Viber"
+                            width={20}
+                            height={20}
+                            className={styles.messengerImage}
+                          />
+                        </a>
+                        <a
+                          href="https://wa.me/380952429114"
+                          className={styles.messengerLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="WhatsApp Дмитро"
+                        >
+                          <Image
+                            src="/Contacts/whatsapp.webp"
+                            alt="WhatsApp"
+                            width={20}
+                            height={20}
+                            className={styles.messengerImage}
+                          />
+                        </a>
+                        <a
+                          href="https://t.me/+380952429114"
+                          className={styles.messengerLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Telegram Дмитро"
+                        >
+                          <Image
+                            src="/Contacts/telegram.webp"
+                            alt="Telegram"
+                            width={20}
+                            height={20}
+                            className={styles.messengerImage}
+                          />
+                        </a>
+                      </div>
+                    </li>
+
+                    {/* Менеджер 3 */}
+                    <li className={styles.managerItem}>
+                      <div className={styles.managerPhone}>
+                        <a href="tel:+380660085654">+380 (66) 008 56 54</a>
+                        <a href="mailto:ukrenergo22@gmail.com">
+                          ukrenergo22@gmail.com
+                        </a>
+                        <span className={styles.managerName}>
+                          Любов Левченко
+                        </span>
+                      </div>
+                      <div className={styles.messengerIcons}>
+                        <a
+                          href="viber://chat?number=%2B380660085654"
+                          className={styles.messengerLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Viber Любов"
+                        >
+                          <Image
+                            src="/Contacts/viber1.webp"
+                            alt="Viber"
+                            width={20}
+                            height={20}
+                            className={styles.messengerImage}
+                          />
+                        </a>
+                        <a
+                          href="https://wa.me/380660085654"
+                          className={styles.messengerLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="WhatsApp Любов"
+                        >
+                          <Image
+                            src="/Contacts/whatsapp.webp"
+                            alt="WhatsApp"
+                            width={20}
+                            height={20}
+                            className={styles.messengerImage}
+                          />
+                        </a>
+                        <a
+                          href="https://t.me/+380660085654"
+                          className={styles.messengerLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Telegram Любов"
+                        >
+                          <Image
+                            src="/Contacts/telegram.webp"
+                            alt="Telegram"
+                            width={20}
+                            height={20}
+                            className={styles.messengerImage}
+                          />
+                        </a>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Графік роботи */}
+              <div className={styles.infoItem}>
+                <div className={styles.iconWrapper}>
+                  <ClockIcon />
+                </div>
+                <div className={styles.infoContent}>
+                  <h3>Графік роботи</h3>
+                  <p>Пн - Пт: 9:00 - 17:30</p>
+                  <p>Сб - Нд: вихідний</p>
                 </div>
               </div>
             </div>
-
-            {/* Менеджери */}
-            <div className={styles.infoItem}>
-              <div className={styles.iconWrapper}>
-                <PhoneIcon />
-              </div>
-              <div className={styles.infoContent}>
-                <h3>Менеджери</h3>
-                <ul className={styles.managersList}>
-                  {/* Менеджер 1 */}
-                  <li className={styles.managerItem}>
-                    <div className={styles.managerPhone}>
-                      <a href="tel:+380501445993">+380 (50) 144 59 93</a>
-                      <a href="mailto:ukrenergo26@gmail.com">
-                        ukrenergo26@gmail.com
-                      </a>
-                      <span className={styles.managerName}>Олена Ятманова</span>
-                    </div>
-                    <div className={styles.messengerIcons}>
-                      <a
-                        href="viber://chat?number=%2B380501445993"
-                        className={styles.messengerLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Viber Олена"
-                      >
-                        <Image
-                          src="/Contacts/viber1.webp"
-                          alt="Viber"
-                          width={20}
-                          height={20}
-                          className={styles.messengerImage}
-                        />
-                      </a>
-                      <a
-                        href="https://wa.me/380501445993"
-                        className={styles.messengerLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="WhatsApp Олена"
-                      >
-                        <Image
-                          src="/Contacts/whatsapp.webp"
-                          alt="WhatsApp"
-                          width={20}
-                          height={20}
-                          className={styles.messengerImage}
-                        />
-                      </a>
-                      <a
-                        href="https://t.me/+380501445993"
-                        className={styles.messengerLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Telegram Олена"
-                      >
-                        <Image
-                          src="/Contacts/telegram.webp"
-                          alt="Telegram"
-                          width={20}
-                          height={20}
-                          className={styles.messengerImage}
-                        />
-                      </a>
-                    </div>
-                  </li>
-
-                  {/* Менеджер 2 */}
-                  <li className={styles.managerItem}>
-                    <div className={styles.managerPhone}>
-                      <a href="tel:+380952429114">+380 (95) 242 91 14</a>
-                      <a href="mailto:ukrenergo25@gmail.com">
-                        ukrenergo25@gmail.com
-                      </a>
-                      <span className={styles.managerName}>
-                        Дмитро Ковальчук
-                      </span>
-                    </div>
-                    <div className={styles.messengerIcons}>
-                      <a
-                        href="viber://chat?number=%2B380952429114"
-                        className={styles.messengerLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Viber Дмитро"
-                      >
-                        <Image
-                          src="/Contacts/viber1.webp"
-                          alt="Viber"
-                          width={20}
-                          height={20}
-                          className={styles.messengerImage}
-                        />
-                      </a>
-                      <a
-                        href="https://wa.me/380952429114"
-                        className={styles.messengerLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="WhatsApp Дмитро"
-                      >
-                        <Image
-                          src="/Contacts/whatsapp.webp"
-                          alt="WhatsApp"
-                          width={20}
-                          height={20}
-                          className={styles.messengerImage}
-                        />
-                      </a>
-                      <a
-                        href="https://t.me/+380952429114"
-                        className={styles.messengerLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Telegram Дмитро"
-                      >
-                        <Image
-                          src="/Contacts/telegram.webp"
-                          alt="Telegram"
-                          width={20}
-                          height={20}
-                          className={styles.messengerImage}
-                        />
-                      </a>
-                    </div>
-                  </li>
-
-                  {/* Менеджер 3 */}
-                  <li className={styles.managerItem}>
-                    <div className={styles.managerPhone}>
-                      <a href="tel:+380660085654">+380 (66) 008 56 54</a>
-                      <a href="mailto:ukrenergo22@gmail.com">
-                        ukrenergo22@gmail.com
-                      </a>
-                      <span className={styles.managerName}>Любов Левченко</span>
-                    </div>
-                    <div className={styles.messengerIcons}>
-                      <a
-                        href="viber://chat?number=%2B380660085654"
-                        className={styles.messengerLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Viber Любов"
-                      >
-                        <Image
-                          src="/Contacts/viber1.webp"
-                          alt="Viber"
-                          width={20}
-                          height={20}
-                          className={styles.messengerImage}
-                        />
-                      </a>
-                      <a
-                        href="https://wa.me/380660085654"
-                        className={styles.messengerLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="WhatsApp Любов"
-                      >
-                        <Image
-                          src="/Contacts/whatsapp.webp"
-                          alt="WhatsApp"
-                          width={20}
-                          height={20}
-                          className={styles.messengerImage}
-                        />
-                      </a>
-                      <a
-                        href="https://t.me/+380660085654"
-                        className={styles.messengerLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Telegram Любов"
-                      >
-                        <Image
-                          src="/Contacts/telegram.webp"
-                          alt="Telegram"
-                          width={20}
-                          height={20}
-                          className={styles.messengerImage}
-                        />
-                      </a>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Графік роботи */}
-            <div className={styles.infoItem}>
-              <div className={styles.iconWrapper}>
-                <ClockIcon />
-              </div>
-              <div className={styles.infoContent}>
-                <h3>Графік роботи</h3>
-                <p>Пн - Пт: 9:00 - 17:30</p>
-                <p>Сб - Нд: вихідний</p>
-              </div>
-            </div>
-          </div>
+          </RevealOnScroll>
 
           {/* Права колонка: Карта */}
-          <div className={styles.mapWrapper}>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2543.3804908226116!2d30.3737534!3d50.396746199999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4cb425fbf4509%3A0x782e2cd80a9dc45c!2z0KLQntCSIMKr0JrQsNGB0LrQsNC0INCV0LvQtdC60YLRgNC-wrs!5e0!3m2!1suk!2sua!4v1795359318467!5m2!1suk!2sua"
-              title="Мапа офісу"
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            ></iframe>
-          </div>
+          <RevealOnScroll delay={200}>
+            <div className={styles.mapWrapper}>
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2543.3804908226116!2d30.3737534!3d50.396746199999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4cb425fbf4509%3A0x782e2cd80a9dc45c!2z0KLQntCSIMKr0JrQsNGB0LrQsNC0INCV0LvQtdC60YLRgNC-wrs!5e0!3m2!1suk!2sua!4v1795359318467!5m2!1suk!2sua"
+                title="Мапа офісу"
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              ></iframe>
+            </div>
+          </RevealOnScroll>
         </div>
       </div>
     </section>

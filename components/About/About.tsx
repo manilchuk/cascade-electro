@@ -1,4 +1,5 @@
 import Image from "next/image";
+import RevealOnScroll from "@/components/RevealOnScroll/RevealOnScroll";
 import styles from "./About.module.css";
 
 // Іконка галочки для списку
@@ -48,59 +49,68 @@ export default function About() {
     <section className={styles.section} id="about">
       <div className={styles.container}>
         <div className={styles.topGrid}>
-          <div className={styles.textContent}>
-            <h2 className={styles.title}>Про компанію «Каскад Електро»</h2>
-            <p className={styles.lead}>
-              Каскад Електро — надійний постачальник електротехнічної продукції
-              та комплексних рішень для ваших потреб.
-            </p>
-            <p className={styles.text}>
-              Ми спеціалізуємося на продажу різноманітного асортименту
-              електротехнічної, кабельно-провідникової та світлотехнічної
-              продукції, трансформаторів струму, напруги, а також
-              трансформаторів для прогріву бетону. Наша головна перевага —
-              розмаїття асортименту, який дозволяє задовольнити потреби як
-              приватних покупців, так і великих підприємств та організацій.
-            </p>
+          {/* Обгортаємо текст */}
+          <RevealOnScroll>
+            <div className={styles.textContent}>
+              <h2 className={styles.title}>Про компанію «Каскад Електро»</h2>
+              <p className={styles.lead}>
+                Каскад Електро — надійний постачальник електротехнічної
+                продукції та комплексних рішень для ваших потреб.
+              </p>
+              <p className={styles.text}>
+                Ми спеціалізуємося на продажу різноманітного асортименту
+                електротехнічної, кабельно-провідникової та світлотехнічної
+                продукції, трансформаторів струму, напруги, а також
+                трансформаторів для прогріву бетону. Наша головна перевага —
+                розмаїття асортименту, який дозволяє задовольнити потреби як
+                приватних покупців, так і великих підприємств та організацій.
+              </p>
 
-            <h3 className={styles.servicesTitle}>Ми пропонуємо:</h3>
-            <ul className={styles.servicesList}>
-              {services.map((service, index) => (
-                <li key={index} className={styles.serviceItem}>
-                  <CheckIcon />
-                  <span>{service}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+              <h3 className={styles.servicesTitle}>Ми пропонуємо:</h3>
+              <ul className={styles.servicesList}>
+                {services.map((service, index) => (
+                  <li key={index} className={styles.serviceItem}>
+                    <CheckIcon />
+                    <span>{service}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </RevealOnScroll>
 
-          {/* Блок з фото */}
-          <div className={styles.imageWrapper}>
-            <Image
-              src="/warehouse.webp"
-              alt="Склад компанії Каскад Електро"
-              fill
-              className={styles.aboutImage}
-              sizes="(max-width: 992px) 100vw, 50vw"
-            />
-          </div>
+          {/* Обгортаємо фото */}
+          <RevealOnScroll delay={200}>
+            <div className={styles.imageWrapper}>
+              <Image
+                src="/warehouse.webp"
+                alt="Склад компанії Каскад Електро"
+                fill
+                className={styles.aboutImage}
+                sizes="(max-width: 992px) 100vw, 50vw"
+              />
+            </div>
+          </RevealOnScroll>
         </div>
 
         {/* Блок з цифрами/фактами */}
         <div className={styles.statsGrid}>
           {stats.map((stat, index) => (
-            <div key={index} className={styles.statCard}>
-              <div className={styles.statNumber}>{stat.number}</div>
-              <div className={styles.statLabel}>{stat.label}</div>
-              <p className={styles.statDesc}>{stat.desc}</p>
-            </div>
+            <RevealOnScroll key={index} delay={index * 150}>
+              <div className={styles.statCard}>
+                <div className={styles.statNumber}>{stat.number}</div>
+                <div className={styles.statLabel}>{stat.label}</div>
+                <p className={styles.statDesc}>{stat.desc}</p>
+              </div>
+            </RevealOnScroll>
           ))}
         </div>
 
-        <p className={styles.footerText}>
-          «Каскад Електро — широкий вибір, надійні рішення та електротехніка для
-          кожного!»
-        </p>
+        <RevealOnScroll delay={300}>
+          <p className={styles.footerText}>
+            «Каскад Електро — широкий вибір, надійні рішення та електротехніка
+            для кожного!»
+          </p>
+        </RevealOnScroll>
       </div>
     </section>
   );

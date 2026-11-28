@@ -10,95 +10,26 @@
   white-space: nowrap;
   cursor: pointer;
   font-size: 1rem;
+  position: relative; /* Додано для коректного відображення анімації */
+  z-index: 1; /* Додано для коректного відображення анімації */
+  animation: pulse-button 2s infinite; /* Додано анімацію пульсації */
 }
 
 .headerBtn:hover {
   background-color: var(--color-primary-hover);
+  animation: none; /* Зупиняємо пульсацію при наведенні, щоб не відволікати */
 }
 
-/* Стилі для FAB (як було) */
-.fab {
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  height: 60px;
-  border-radius: 30px;
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 4px 20px rgba(22, 163, 74, 0.4);
-  z-index: 900;
-  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.fabExpanded {
-  width: 220px;
-  padding: 0 24px;
-  animation: pulse-expanded 2s infinite;
-}
-
-.fabCollapsed {
-  width: 60px;
-  padding: 0;
-  animation: pulse-collapsed 2s infinite;
-}
-
-.fabText {
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  animation: fadeIn 0.5s ease;
-}
-
-.fabIcon {
-  width: 28px;
-  height: 28px;
-  fill: currentColor;
-  animation: fadeIn 0.5s ease;
-}
-
-/* Анімації (ті самі, що були) */
-@keyframes pulse-expanded {
+/* Анімація пульсації для кнопки */
+@keyframes pulse-button {
   0% {
     box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
   }
   70% {
-    box-shadow: 0 0 0 15px rgba(22, 163, 74, 0);
+    box-shadow: 0 0 0 10px rgba(22, 163, 74, 0);
   }
   100% {
     box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
-  }
-}
-
-@keyframes pulse-collapsed {
-  0% {
-    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
-    transform: scale(1);
-  }
-  70% {
-    box-shadow: 0 0 0 15px rgba(22, 163, 74, 0);
-    transform: scale(1.05);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
-    transform: scale(1);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
   }
 }
 

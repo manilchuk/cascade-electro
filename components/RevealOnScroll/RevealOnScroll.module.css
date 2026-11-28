@@ -1,0 +1,14 @@
+.reveal {
+  opacity: 0;
+  transform: translateY(30px); /* Початковий стан: трохи знизу і прозорий */
+  transition:
+    opacity 0.8s ease-out,
+    transform 0.8s ease-out;
+  will-change:
+    opacity, transform; /* Підказка браузеру для кращої продуктивності */
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0); /* Кінцевий стан: на місці і повністю видимий */
+}

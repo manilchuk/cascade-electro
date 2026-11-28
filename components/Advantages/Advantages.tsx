@@ -1,3 +1,4 @@
+import RevealOnScroll from "@/components/RevealOnScroll/RevealOnScroll";
 import styles from "./Advantages.module.css";
 
 // Створюємо компоненти іконок для єдиного стилю (stroke-width: 2, rounded)
@@ -149,12 +150,16 @@ export default function Advantages() {
         </div>
 
         <div className={styles.grid}>
-          {advantages.map((adv) => (
-            <div key={adv.id} className={styles.card}>
-              <div className={styles.iconWrapper}>{adv.icon}</div>
-              <h3 className={styles.cardTitle}>{adv.title}</h3>
-              <p className={styles.cardText}>{adv.description}</p>
-            </div>
+          {advantages.map((adv, index) => (
+            // Обгортаємо кожну картку в RevealOnScroll
+            // Додаємо затримку, щоб картки з'являлися по черзі (ефект каскаду)
+            <RevealOnScroll key={adv.id} delay={index * 150}>
+              <div className={styles.card}>
+                <div className={styles.iconWrapper}>{adv.icon}</div>
+                <h3 className={styles.cardTitle}>{adv.title}</h3>
+                <p className={styles.cardText}>{adv.description}</p>
+              </div>
+            </RevealOnScroll>
           ))}
         </div>
       </div>

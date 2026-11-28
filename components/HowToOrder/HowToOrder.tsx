@@ -1,3 +1,4 @@
+import RevealOnScroll from "@/components/RevealOnScroll/RevealOnScroll";
 import styles from "./HowToOrder.module.css";
 
 const FileTextIcon = () => (
@@ -104,13 +105,15 @@ export default function HowToOrder() {
         </div>
 
         <div className={styles.stepsGrid}>
-          {steps.map((step) => (
-            <div key={step.number} className={styles.stepCard}>
-              <div className={styles.stepNumber}>{step.number}</div>
-              {step.icon}
-              <h3 className={styles.stepTitle}>{step.title}</h3>
-              <p className={styles.stepDesc}>{step.desc}</p>
-            </div>
+          {steps.map((step, index) => (
+            <RevealOnScroll key={step.number} delay={index * 150}>
+              <div className={styles.stepCard}>
+                <div className={styles.stepNumber}>{step.number}</div>
+                {step.icon}
+                <h3 className={styles.stepTitle}>{step.title}</h3>
+                <p className={styles.stepDesc}>{step.desc}</p>
+              </div>
+            </RevealOnScroll>
           ))}
         </div>
       </div>

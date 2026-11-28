@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import RevealOnScroll from "@/components/RevealOnScroll/RevealOnScroll";
 import styles from "./Partners.module.css";
 
 // Іконки для блоку "Для кого"
@@ -189,7 +190,6 @@ export default function Partners() {
   return (
     <section className={styles.section} id="partners">
       <div className={styles.container}>
-        {/* Блок "Для кого" */}
         <div className={styles.header}>
           <h2 className={styles.title}>Для кого ми працюємо</h2>
           <p className={styles.subtitle}>
@@ -199,20 +199,22 @@ export default function Partners() {
 
         <div className={styles.forWhomGrid}>
           {forWhomData.map((item, index) => (
-            <div key={index} className={styles.whomCard}>
-              {item.icon}
-              <h3 className={styles.whomTitle}>{item.title}</h3>
-              <p className={styles.whomDesc}>{item.desc}</p>
-            </div>
+            <RevealOnScroll key={index} delay={index * 150}>
+              <div className={styles.whomCard}>
+                {item.icon}
+                <h3 className={styles.whomTitle}>{item.title}</h3>
+                <p className={styles.whomDesc}>{item.desc}</p>
+              </div>
+            </RevealOnScroll>
           ))}
         </div>
 
-        {/* Карусель брендів */}
+        {/* Карусель брендів залишаємо як є */}
         <h3 className={styles.partnersTitle}>Наші партнери та бренди</h3>
-
         <div className={styles.brandsCarouselWrapper}>
           <div className={styles.brandsCarouselTrack}>
             {brands.map((brand, index) => {
+              // ... (логіка залишається без змін)
               const { className, style } = getCardStyle(index);
               return (
                 <div

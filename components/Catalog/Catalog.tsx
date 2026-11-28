@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import styles from "./Catalog.module.css";
 import ProductModal from "@/components/ProductModal/ProductModal";
+import RevealOnScroll from "@/components/RevealOnScroll/RevealOnScroll";
 
 // Повний перелік категорій
 const categories = [
@@ -2775,7 +2776,6 @@ export default function Catalog() {
       setSelectedCategory(cat);
       setModalOpen(true);
     } else {
-      // Якщо немає списку товарів, просто робимо картку активною
       setActiveIndex(categories.findIndex((c) => c.id === cat.id));
     }
   };
@@ -2816,94 +2816,102 @@ export default function Catalog() {
   return (
     <section className={styles.section} id="catalog">
       <div className={styles.container}>
-        <div className={styles.header}>
-          <h2 className={styles.title}>Каталог продукції</h2>
-          <p className={styles.subtitle}>
-            Основні групи товарів для вашого проекту
-          </p>
-        </div>
-
-        <div className={styles.carouselWrapper}>
-          <button
-            className={`${styles.navBtn} ${styles.navBtnPrev}`}
-            onClick={prevSlide}
-            aria-label="Попередній слайд"
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
-
-          <div className={styles.carouselTrack}>
-            {categories.map((cat, index) => {
-              const { className, style } = getCardStyle(index);
-              return (
-                <div
-                  key={cat.id}
-                  className={`${styles.card} ${className}`}
-                  style={style}
-                  onClick={() => handleCardClick(cat)}
-                >
-                  <div className={styles.cardImageWrapper}>
-                    {cat.image ? (
-                      <Image
-                        src={cat.image}
-                        alt={cat.title}
-                        width={200}
-                        height={200}
-                        className={styles.cardImage}
-                      />
-                    ) : (
-                      <div className={styles.placeholder}>
-                        {cat.placeholder}
-                      </div>
-                    )}
-                  </div>
-                  <h3 className={styles.cardTitle}>{cat.title}</h3>
-                </div>
-              );
-            })}
+        <RevealOnScroll>
+          <div className={styles.header}>
+            <h2 className={styles.title}>Каталог продукції</h2>
+            <p className={styles.subtitle}>
+              Основні групи товарів для вашого проекту
+            </p>
           </div>
+        </RevealOnScroll>
 
-          <button
-            className={`${styles.navBtn} ${styles.navBtnNext}`}
-            onClick={nextSlide}
-            aria-label="Наступний слайд"
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
-        </div>
-
-        <div className={styles.dots}>
-          {categories.map((_, index) => (
+        <RevealOnScroll delay={200}>
+          <div className={styles.carouselWrapper}>
+            {/* Кнопка "Назад" */}
             <button
-              key={index}
-              className={`${styles.dot} ${index === activeIndex ? styles.dotActive : ""}`}
-              onClick={() => setActiveIndex(index)}
-              aria-label={`Перейти до слайду ${index + 1}`}
-            />
-          ))}
-        </div>
+              className={`${styles.navBtn} ${styles.navBtnPrev}`}
+              onClick={prevSlide}
+              aria-label="Попередній слайд"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <div className={styles.carouselTrack}>
+              {categories.map((cat, index) => {
+                const { className, style } = getCardStyle(index);
+                return (
+                  <div
+                    key={cat.id}
+                    className={`${styles.card} ${className}`}
+                    style={style}
+                    onClick={() => handleCardClick(cat)}
+                  >
+                    <div className={styles.cardImageWrapper}>
+                      {cat.image ? (
+                        <Image
+                          src={cat.image}
+                          alt={cat.title}
+                          width={200}
+                          height={200}
+                          className={styles.cardImage}
+                        />
+                      ) : (
+                        <div className={styles.placeholder}>
+                          {cat.placeholder}
+                        </div>
+                      )}
+                    </div>
+                    <h3 className={styles.cardTitle}>{cat.title}</h3>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Кнопка "Вперед" */}
+            <button
+              className={`${styles.navBtn} ${styles.navBtnNext}`}
+              onClick={nextSlide}
+              aria-label="Наступний слайд"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </RevealOnScroll>
+
+        <RevealOnScroll delay={300}>
+          <div className={styles.dots}>
+            {categories.map((_, index) => (
+              <button
+                key={index}
+                className={`${styles.dot} ${index === activeIndex ? styles.dotActive : ""}`}
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Перейти до слайду ${index + 1}`}
+              />
+            ))}
+          </div>
+        </RevealOnScroll>
       </div>
 
       {/* Модальне вікно з товарами */}
