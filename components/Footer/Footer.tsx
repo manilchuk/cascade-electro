@@ -55,7 +55,7 @@ export default function Footer() {
           <div className={styles.contactCol}>
             <h3>Контакти</h3>
             <p className={styles.contactItem}>
-              <a href="tel:+380952429114">+38 (095) 242-91-14</a>
+              <a href="tel:+380952429114">+38 (098) 111-70-18</a>
             </p>
             <p className={styles.contactItem}>
               <a href="mailto:ukrenergo21@gmail.com">ukrenergo21@gmail.com</a>
