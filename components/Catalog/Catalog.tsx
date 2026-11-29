@@ -2820,7 +2820,7 @@ export default function Catalog() {
           <div className={styles.header}>
             <h2 className={styles.title}>Каталог продукції</h2>
             <p className={styles.subtitle}>
-              Основні групи товарів для вашого проекту
+              Основні групи товарів для вашого проєкту
             </p>
           </div>
         </RevealOnScroll>
