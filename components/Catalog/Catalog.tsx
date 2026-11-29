@@ -11,14 +11,14 @@ const categories = [
   {
     id: 1,
     title: "Роз'єднувачі",
-    image: "/Catalog/electrical-disconnector-2x.png",
+    image: "/Catalog/electrical-disconnector-2x.webp",
     placeholder: "🔌",
     products: null,
   },
   {
     id: 2,
     title: "Кабель і провід",
-    image: "/Catalog/cable-and-wire-2x.png",
+    image: "/Catalog/cable-and-wire-2x.webp",
     placeholder: "⚡",
     products: null,
   },

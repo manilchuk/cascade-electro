@@ -6,7 +6,7 @@ export default function Hero() {
     <section className={styles.hero} id="hero">
       <div className={styles.imageWrapper}>
         <Image
-          src="/hero.png"
+          src="/hero.webp"
           alt="Електротехнічне обладнання Cascade Electro"
           fill
           className={styles.bgImage}
