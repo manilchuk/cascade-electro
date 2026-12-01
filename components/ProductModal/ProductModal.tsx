@@ -27,6 +27,11 @@ interface ProductModalProps {
     category: string;
     items: { name: string; specs: string }[];
   }[];
+  description?: {
+    intro: string;
+    subgroups: string[];
+    importance: string;
+  } | null;
 }
 
 export default function ProductModal({
@@ -34,6 +39,7 @@ export default function ProductModal({
   onClose,
   title,
   products,
+  description,
 }: ProductModalProps) {
   useEffect(() => {
     if (!isOpen) return;
@@ -99,6 +105,24 @@ export default function ProductModal({
         </button>
 
         <h2 className={styles.title}>{title}</h2>
+
+        {/* Блок з описом категорії */}
+        {description && (
+          <div className={styles.descriptionBlock}>
+            <p className={styles.intro}>{description.intro}</p>
+
+            <h3 className={styles.subgroupsTitle}>Підгрупи товарів:</h3>
+            <ul className={styles.subgroupsList}>
+              {description.subgroups.map((subgroup, index) => (
+                <li key={index} className={styles.subgroupItem}>
+                  {subgroup}
+                </li>
+              ))}
+            </ul>
+
+            <p className={styles.importance}>{description.importance}</p>
+          </div>
+        )}
 
         <div className={styles.productList}>
           {products.map((group, groupIndex) => (
