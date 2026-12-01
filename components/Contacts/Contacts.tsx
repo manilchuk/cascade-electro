@@ -109,9 +109,7 @@ export default function Contacts() {
                         <a href="mailto:ukrenergo26@gmail.com">
                           ukrenergo26@gmail.com
                         </a>
-                        <span className={styles.managerName}>
-                          Олена Ятманова
-                        </span>
+                        <span className={styles.managerName}>Олена</span>
                       </div>
                       <div className={styles.messengerIcons}>
                         <a
@@ -169,9 +167,7 @@ export default function Contacts() {
                         <a href="mailto:ukrenergo25@gmail.com">
                           ukrenergo25@gmail.com
                         </a>
-                        <span className={styles.managerName}>
-                          Дмитро Ковальчук
-                        </span>
+                        <span className={styles.managerName}>Дмитро</span>
                       </div>
                       <div className={styles.messengerIcons}>
                         <a
@@ -229,9 +225,7 @@ export default function Contacts() {
                         <a href="mailto:ukrenergo22@gmail.com">
                           ukrenergo22@gmail.com
                         </a>
-                        <span className={styles.managerName}>
-                          Любов Левченко
-                        </span>
+                        <span className={styles.managerName}>Любов</span>
                       </div>
                       <div className={styles.messengerIcons}>
                         <a
